@@ -1,12 +1,10 @@
 describe('e2e test for calculator app', () => {
-  let bnt1, btn2, btn3, btn4, btn5, btn6, btn7, btn8, btn9, btn0;
-  let btnPlus, btnMinus, btnEqual, dashboard;
-beforeEach(() => {
+
+  beforeEach(() => {
     cy.visit('http://localhost:3000/');
   });
 
   describe('Basic Arithmetic Operations', () => {
-    
     it('Should perform simple addition (2 + 3 = 5)', () => {
       cy.get('[data-test="btn-2"]').click();
       cy.get('[data-test="btn-plus"]').click();
@@ -48,12 +46,11 @@ beforeEach(() => {
       cy.get('[data-test="btn-dot"]').click();
       cy.get('[data-test="btn-2"]').click();
       cy.get('[data-test="btn-equal"]').click();
-      
       cy.get('[data-test="dashboard"]').invoke('val').then(parseFloat).should('be.closeTo', 0.3, 0.000001);
     });
   });
-  describe('Order of Operations', () => {
 
+  describe('Order of Operations', () => {
     it('Should respect multiplication priority over addition (2 + 2 * 2 = 6)', () => {
       cy.get('[data-test="btn-2"]').click();
       cy.get('[data-test="btn-plus"]').click();
@@ -80,9 +77,7 @@ beforeEach(() => {
     it('Should calculate long expression (1+2+3+4-5)', () => {
       const clicks = ['1', 'plus', '2', 'plus', '3', 'plus', '4', 'minus', '5', 'equal'];
       clicks.forEach(action => {
-         const selector = action === 'equal' || action === 'plus' || action === 'minus' 
-            ? `[data-test="btn-${action}"]` 
-            : `[data-test="btn-${action}"]`; 
+         const selector = `[data-test="btn-${action}"]`; 
          cy.get(selector).click();
       });
       cy.get('[data-test="dashboard"]').invoke('val').should('equal', '5');
@@ -90,7 +85,6 @@ beforeEach(() => {
   });
 
   describe('Zero and Negative Numbers', () => {
-
     it('Should handle multiplication by zero (5 * 0 = 0)', () => {
       cy.get('[data-test="btn-5"]').click();
       cy.get('[data-test="btn-multiply"]').click();
@@ -111,11 +105,11 @@ beforeEach(() => {
     });
 
     it('Should multiply two negative numbers (-2 * -3 = 6)', () => {
-      cy.get('[data-test="btn-minus"]').click();
       cy.get('[data-test="btn-2"]').click();
+      cy.get('[data-test="btn-plus-minus"]').click();
       cy.get('[data-test="btn-multiply"]').click();
-      cy.get('[data-test="btn-minus"]').click(); 
       cy.get('[data-test="btn-3"]').click();
+      cy.get('[data-test="btn-plus-minus"]').click();
       cy.get('[data-test="btn-equal"]').click();
       cy.get('[data-test="dashboard"]').invoke('val').should('equal', '6');
     });
@@ -132,7 +126,6 @@ beforeEach(() => {
   });
 
   describe('Edge Cases & Errors', () => {
-
     it('Should handle division by zero (Infinity)', () => {
       cy.get('[data-test="btn-5"]').click();
       cy.get('[data-test="btn-slash"]').click();
@@ -142,20 +135,18 @@ beforeEach(() => {
       cy.get('[data-test="dashboard"]').invoke('val').should('match', /Infinity|Error/);
     });
 
-  it('Should handle multiple decimal points gracefully (1.2.3)', () => {
-    cy.on('uncaught:exception', (err, runnable) => {
-        return false;
-    });
+    it('Should handle multiple decimal points gracefully (1.2.3)', () => {
+      cy.on('uncaught:exception', () => false);
 
-    cy.get('[data-test="btn-1"]').click();
-    cy.get('[data-test="btn-dot"]').click();
-    cy.get('[data-test="btn-2"]').click();
-    cy.get('[data-test="btn-dot"]').click();
-    cy.get('[data-test="btn-3"]').click();
-    
-    cy.get('[data-test="btn-equal"]').click();
-    cy.get('[data-test="dashboard"]').should('exist');
-});
+      cy.get('[data-test="btn-1"]').click();
+      cy.get('[data-test="btn-dot"]').click();
+      cy.get('[data-test="btn-2"]').click();
+      cy.get('[data-test="btn-dot"]').click();
+      cy.get('[data-test="btn-3"]').click();
+      
+      cy.get('[data-test="btn-equal"]').click();
+      cy.get('[data-test="dashboard"]').should('exist');
+    });
 
     it('Should ignore multiple operator presses (5 ++ 2)', () => {
       cy.get('[data-test="btn-5"]').click();
@@ -163,6 +154,7 @@ beforeEach(() => {
       cy.get('[data-test="btn-plus"]').click();
       cy.get('[data-test="btn-2"]').click();
       cy.get('[data-test="btn-equal"]').click();
+      
       cy.get('[data-test="dashboard"]').invoke('val').then(parseFloat).should('equal', 7);
     });
 
@@ -173,10 +165,17 @@ beforeEach(() => {
        cy.get('[data-test="btn-equal"]').click();
        cy.get('[data-test="dashboard"]').invoke('val').then(parseFloat).should('equal', 7);
     });
+    
+    it('Should divide number by itself (7 / 7 = 1)', () => {
+       cy.get('[data-test="btn-7"]').click();
+       cy.get('[data-test="btn-slash"]').click();
+       cy.get('[data-test="btn-7"]').click();
+       cy.get('[data-test="btn-equal"]').click();
+       cy.get('[data-test="dashboard"]').invoke('val').should('equal', '1');
+    });
   });
 
   describe('Clear Functions', () => {
-
     it('Should clear entered digits', () => {
       cy.get('[data-test="btn-1"]').click();
       cy.get('[data-test="btn-2"]').click();
@@ -205,7 +204,6 @@ beforeEach(() => {
   });
 
   describe('Memory and Clipboard', () => {
-
     it('Should save a single number and paste it', () => {
       cy.get('[data-test="btn-8"]').click();
       cy.get('[data-test="btn-save"]').click();
@@ -239,7 +237,6 @@ beforeEach(() => {
     });
 
     it('Should overwrite saved value', () => {
-
       cy.get('[data-test="btn-1"]').click();
       cy.get('[data-test="btn-save"]').click();
       cy.get('[data-test="btn-clr"]').click();
@@ -251,10 +248,23 @@ beforeEach(() => {
       cy.get('[data-test="btn-paste"]').click();
       cy.get('[data-test="dashboard"]').invoke('val').should('equal', '5');
     });
+
+    it('Should NOT clear memory after AC (Clear) button is pressed', () => {
+        cy.get('[data-test="btn-9"]').click();
+        cy.get('[data-test="btn-9"]').click();
+        cy.get('[data-test="btn-9"]').click();
+        cy.get('[data-test="btn-save"]').click();
+        
+        cy.get('[data-test="btn-clr"]').click();
+        cy.get('[data-test="btn-1"]').click();
+        cy.get('[data-test="btn-clr"]').click();
+
+        cy.get('[data-test="btn-paste"]').click();
+        cy.get('[data-test="dashboard"]').invoke('val').should('equal', '999');
+    });
   });
 
   describe('Percentage Logic', () => {
-
     it('Should calculate simple percentage (200 * 10%)', () => {
       cy.get('[data-test="btn-2"]').click();
       cy.get('[data-test="btn-0"]').click();
@@ -279,20 +289,16 @@ beforeEach(() => {
     });
   });
 
-  describe('UI & Theme Tests', () => {
+  describe('UI & Validation', () => {
     it('Should handle invalid input (letters)', () => {
-        cy.on('uncaught:exception', (err, runnable) => {
-            return false;
-        });
+        cy.on('uncaught:exception', () => false);
         cy.get('[data-test="dashboard"]').type('abc', {force: true});
         cy.get('[data-test="btn-equal"]').click();
-      
         cy.get('[data-test="dashboard"]').invoke('val').should('match', /(NaN|Error|undefined|abc|^$)/);
     });
   });
   
   describe('Complex Chained Calculations', () => {
-      
     it('Should allow using result in next calculation (5 + 5 = 10 -> + 5 = 15)', () => {
         cy.get('[data-test="btn-5"]').click();
         cy.get('[data-test="btn-plus"]').click();
@@ -310,11 +316,9 @@ beforeEach(() => {
         const zeros = new Array(6).fill(null);
         cy.get('[data-test="btn-1"]').click();
         zeros.forEach(() => cy.get('[data-test="btn-0"]').click());
-        
         cy.get('[data-test="btn-plus"]').click();
         cy.get('[data-test="btn-1"]').click();
         cy.get('[data-test="btn-equal"]').click();
-        
         cy.get('[data-test="dashboard"]').invoke('val').should('equal', '1000001');
     });
 
