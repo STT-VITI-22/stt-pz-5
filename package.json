@@ -5,6 +5,7 @@
   "main": "./app/index.html",
   "scripts": {
     "cypress:open": "cypress open",
+    "start": "http-server -p 8080 -c-1",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "gulp default",
     "prod": "gulp build"
@@ -21,7 +22,7 @@
   "homepage": "https://github.com/STT-VITI-22/stt-pz-5#readme",
   "devDependencies": {
     "browser-sync": "^2.27.5",
-    "cypress": "^10.9.0",
+    "cypress": "^15.8.1",
     "del": "^6.0.0",
     "gulp": "^4.0.2",
     "gulp-autoprefixer": "^8.0.0",
@@ -33,6 +34,7 @@
     "gulp-sass": "^5.0.0",
     "gulp-sourcemaps": "^3.0.0",
     "gulp-uglifyjs": "^0.6.2",
+    "http-server": "^14.1.1",
     "imagemin-pngquant": "^9.0.2",
     "sass": "^1.41.1"
   }
