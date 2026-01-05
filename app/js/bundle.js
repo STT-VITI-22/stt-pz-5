@@ -36,16 +36,13 @@ function setTheme(themeName) {
 }
 
 function toggleTheme() {
-  let theme = localStorage.getItem('theme');
+  let currentTheme = localStorage.getItem('theme') || 'theme-one'; // за замовчуванням theme-one
 
-  if (theme === 'theme-second') {
-    theme = 'theme-one'
-  } else if (theme === 'theme-one') {
-    theme = 'theme-second'
-  }
+  let newTheme = currentTheme === 'theme-one' ? 'theme-second' : 'theme-one';
+
   setTimeout(() => {
-    setTheme(theme);
-  }, 500)
+    setTheme(newTheme);
+  }, 500);
 }
 
 function save() {
