@@ -21,13 +21,15 @@
       <button class="app-button-long app-button-digit" data-test="btn-paste" type="button" onclick="paste()">Paste</button>
     </li>
   </ul>
-
 </header>
+
 <main>
   <table>
     <tr align="center">
       <td colspan="4"><input class="app-result" type="text" data-test="dashboard" id="dashboard"></td>
     </tr>
+
+    <!-- Рядок: AC, +/-, %, Fib, / -->
     <tr>
       <td>
         <button class="app-button app-button-operator" type="button" data-test="btn-clr" onclick="clr()">AC</button>
@@ -39,15 +41,23 @@
         <button class="app-button app-button-operator" type="button" data-test="btn-percentages" onclick="printAction('%')">%</button>
       </td>
       <td>
+    <button class="app-button app-button-operator"
+            type="button"
+            data-test="btn-sqrt"
+            onclick="sqrt()">√</button>
+  </td>
+      <td>
         <button class="app-button app-button-operator" type="button" data-test="btn-slash" onclick="printAction('/')">/</button>
       </td>
     </tr>
+
+    <!-- 7 8 9 * -->
     <tr>
       <td>
-        <button class="app-button app-button-digit" type="button" onclick="printDigit('7')">7</button>
+        <button class="app-button app-button-digit" type="button" data-test="btn-7" onclick="printDigit('7')">7</button>
       </td>
       <td>
-        <button class="app-button app-button-digit" type="button" onclick="printDigit('8')">8</button>
+        <button class="app-button app-button-digit" type="button" data-test="btn-8" onclick="printDigit('8')">8</button>
       </td>
       <td>
         <button class="app-button app-button-digit" type="button" data-test="btn-9" onclick="printDigit('9')">9</button>
@@ -56,12 +66,14 @@
         <button class="app-button app-button-operator" type="button" data-test="btn-multiply" onclick="printAction('*')">*</button>
       </td>
     </tr>
+
+    <!-- 4 5 6 - -->
     <tr>
       <td>
-        <button class="app-button app-button-digit" type="button" onclick="printDigit('4')">4</button>
+        <button class="app-button app-button-digit" type="button" data-test="btn-4" onclick="printDigit('4')">4</button>
       </td>
       <td>
-        <button class="app-button app-button-digit" type="button" onclick="printDigit('5')">5</button>
+        <button class="app-button app-button-digit" type="button" data-test="btn-5" onclick="printDigit('5')">5</button>
       </td>
       <td>
         <button class="app-button app-button-digit" type="button" data-test="btn-6" onclick="printDigit('6')">6</button>
@@ -70,6 +82,8 @@
         <button class="app-button app-button-operator" type="button" data-test="btn-minus" onclick="printAction('-')">-</button>
       </td>
     </tr>
+
+    <!-- 1 2 3 + -->
     <tr>
       <td>
         <button class="app-button app-button-digit" type="button" data-test="btn-1" onclick="printDigit('1')">1</button>
@@ -84,6 +98,8 @@
         <button class="app-button app-button-operator" type="button" data-test="btn-plus" onclick="printAction('+')">+</button>
       </td>
     </tr>
+
+    <!-- 0 . = -->
     <tr>
       <td colspan="2">
         <button class="app-button-long app-button-digit" type="button" data-test="btn-0" onclick="printDigit('0')">0</button>
@@ -97,6 +113,7 @@
     </tr>
   </table>
 </main>
+
 <script src="./js/bundle.js"></script>
 </body>
 </html>

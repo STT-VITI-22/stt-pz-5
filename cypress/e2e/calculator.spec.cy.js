@@ -11,7 +11,126 @@ describe('Calculator Functionality Tests', () => {
     cy.get('[data-test="btn-clr"]').click();
     cy.clearLocalStorage();
   });
+  // ТЕСТИ ДЛЯ ТЕМИ
+it('за замовчуванням body має клас theme-one (або немає класу теми)', () => {
+    cy.get('body').should('have.class', 'theme-one');
+    // Якщо init() встановлює theme-one за замовчуванням — тут буде 'theme-one'
+    // Якщо ні — клас може бути порожнім, але після першого toggle стане theme-second
+  });
+   it('кнопка √ обчислює корінь квадратний з додатного числа', () => {
+    cy.get('[data-test="dashboard"]').clear().type('9');
 
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('[data-test="dashboard"]').should('have.value', '3');
+  });
+
+  it('кнопка √ обчислює корінь з математичного виразу', () => {
+    cy.get('[data-test="dashboard"]').clear().type('16+9');
+
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('[data-test="dashboard"]').should('have.value', '5');
+  });
+
+  it('кнопка √ нічого не робить, якщо поле порожнє', () => {
+    cy.get('[data-test="dashboard"]').clear();
+
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('[data-test="dashboard"]').should('have.value', '');
+  });
+
+  it('кнопка √ показує alert для відʼємного числа', () => {
+    cy.window().then((win) => {
+      cy.stub(win, 'alert').as('alert');
+    });
+
+    cy.get('[data-test="dashboard"]').clear().type('-4');
+
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('@alert').should(
+      'have.been.calledWith',
+      'Неможливо взяти корінь з відʼємного числа'
+    );
+  });
+
+  it('кнопка √ показує alert при некоректному виразі', () => {
+    cy.window().then((win) => {
+      cy.stub(win, 'alert').as('alert');
+    });
+
+    cy.get('[data-test="dashboard"]').clear().type('5+*2');
+
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('@alert').should(
+      'have.been.calledWith',
+      'Помилка у виразі'
+    );
+  });
+
+  it('кнопка √ нічого не робить, якщо evaluate повертає не number', () => {
+    cy.get('[data-test="dashboard"]').clear().type('sqrt(-4)');
+
+    cy.get('[data-test="btn-sqrt"]').click();
+
+    cy.get('[data-test="dashboard"]').should('have.value', 'sqrt(-4)');
+  });
+
+  it('перше натискання на кнопку theme застосовує theme-second з затримкою 500 мс', () => {
+    // Перед кліком — перевіряємо початковий стан
+    cy.get('body').should('have.class', 'theme-one');
+
+    // Клік по кнопці
+    cy.get('[data-test="btn-theme"]').click();
+
+    // Відразу після кліку — тема ще НЕ змінилася (через setTimeout 500ms)
+    cy.get('body').should('have.class', 'theme-one');
+
+    // Чекаємо 600 мс (більше за 500), щоб setTimeout виконався
+    cy.wait(600);
+
+    // Тепер тема повинна змінитися
+    cy.get('body').should('have.class', 'theme-second');
+
+    // Перевіряємо, що тема збереглася в localStorage
+    cy.window().then((win) => {
+      expect(win.localStorage.getItem('theme')).to.equal('theme-second');
+    });
+  });
+
+  it('друге натискання повертає theme-one', () => {
+    // Переходимо в theme-second
+    cy.get('[data-test="btn-theme"]').click();
+    cy.wait(600);
+
+    // Переходимо назад у theme-one
+    cy.get('[data-test="btn-theme"]').click();
+    cy.wait(600);
+
+    cy.get('body').should('have.class', 'theme-one');
+    cy.window().then((win) => {
+      expect(win.localStorage.getItem('theme')).to.equal('theme-one');
+    });
+  });
+
+  it('тема зберігається після перезавантаження сторінки', () => {
+    // Перемикаємо на theme-second
+    cy.get('[data-test="btn-theme"]').click();
+    cy.wait(600);
+    cy.get('body').should('have.class', 'theme-second');
+
+    // Перезавантажуємо сторінку
+    cy.reload();
+
+    // Після перезавантаження тема повинна залишитися
+    cy.get('body').should('have.class', 'theme-second');
+    cy.window().then((win) => {
+      expect(win.localStorage.getItem('theme')).to.equal('theme-second');
+    });
+  });
 
   // --- ТЕСТИ НА ОБЧИСЛЕННЯ ---
 
@@ -797,4 +916,5 @@ describe('Додаткові важливі кейси', () => {
     cy.get('[data-test="dashboard"]').invoke('val').should('not.equal', 'Error');
   });
 });
+
 

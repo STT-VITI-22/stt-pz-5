@@ -262,6 +262,27 @@ function paste() {
     }
   }
 }
+function sqrt() {
+  const dashboard = document.getElementById('dashboard');
+
+  if (!dashboard.value) return;
+
+  try {
+    const value = math.evaluate(dashboard.value);
+
+    if (typeof value !== 'number') return;
+
+    if (value < 0) {
+      alert('Неможливо взяти корінь з відʼємного числа');
+      return;
+    }
+
+    dashboard.value = Math.sqrt(value).toString();
+  } catch (e) {
+    alert('Помилка у виразі');
+  }
+}
+
 
 
 // ---------------------------
