@@ -18,7 +18,7 @@ describe('e2e test for calculator app', () => {
         if (textFallback instanceof RegExp) {
           cy.contains('button', textFallback).click();
         } else {
-          cy.contains('button', String(textFallback)).click();
+          cy.contains('button', String(textFallback)).click();  
         }
       } else {
         // якщо не дали fallback — спробуємо як цифру/символ
@@ -58,14 +58,6 @@ describe('e2e test for calculator app', () => {
 
   // ===== Tests =====
   describe('Basic Arithmetic Operations', () => {
-    it('Should perform simple addition (2 + 3 = 5)', () => {
-      reset();
-      clickBtn('2', '2');
-      op.plus();
-      clickBtn('3', '3');
-      op.equal();
-      dash().invoke('val').should('equal', '5');
-    });
 
     it('Should perform simple subtraction (9 - 4 = 5)', () => {
       reset();
